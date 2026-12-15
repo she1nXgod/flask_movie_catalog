@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить фильм</title>
+</head>
+<body>
+    <h1>Изменить фильм</h1>
+    <form method="POST">
+        <p>Название: <input type="text" name="title" value="{{ movie.title }}" required></p>
+        <p>Жанр: <input type="text" name="genre" value="{{ movie.genre }}" required></p>
+        <p>Год выпуска: <input type="number" name="year" value="{{ movie.year }}" required></p>
+        <button type="submit">Сохранить изменения</button>
+    </form>
+    <p><a href="{{ url_for('index') }}">Назад</a></p>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог фильмов</title>
+</head>
+<body>
+    <h1>Каталог фильмов</h1>
+
+    <form method="GET" action="/">
+        <input type="text" name="search" placeholder="Поиск по названию" value="{{ search }}">
+        <button type="submit">Найти</button>
+        <a href="/">Сбросить</a>
+    </form>
+
+    <p><a href="{{ url_for('add_movie') }}">Добавить фильм</a></p>
+
+    {% if movies %}
+        {% for movie in movies %}
+            <hr>
+            <h3>{{ movie.title }}</h3>
+            <p>Жанр: {{ movie.genre }}</p>
+            <p>Год: {{ movie.year }}</p>
+            <a href="{{ url_for('edit_movie', movie_id=movie.id) }}">Изменить</a>
+            <form method="POST" action="{{ url_for('delete_movie', movie_id=movie.id) }}" style="display:inline;">
+                <button type="submit">Удалить</button>
+            </form>
+        {% endfor %}
+    {% else %}
+        <p>Фильмы не найдены.</p>
+    {% endif %}
+</body>
+</html>
